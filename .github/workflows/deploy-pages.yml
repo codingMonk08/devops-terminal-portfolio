@@ -1,8 +1,11 @@
-name: Deploy Structured Terminal Portfolio to GitHub Pages
+
+name: Deploy DevOps Terminal Portfolio
 
 on:
   push:
-    branches: ["main"]
+    branches:
+      - main
+
   workflow_dispatch:
 
 permissions:
@@ -11,40 +14,60 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: github-pages
   cancel-in-progress: true
 
 jobs:
   build-and-deploy:
+    runs-on: ubuntu-latest
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
 
-    runs-on: ubuntu-latest
-
     steps:
+      # Step 1: Checkout source code
       - name: Checkout repository
         uses: actions/checkout@v6
 
+      # Step 2: Setup Node.js
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 24
+          cache: npm
 
+      # Step 3: Install dependencies
       - name: Install dependencies
         run: npm ci
 
+      # Step 4: Build application
       - name: Build production bundle
         run: npm run build
 
-      - name: Setup GitHub Pages
+      # Step 5: Verify build output
+      - name: Verify build output
+        run: |
+          echo "Checking production build..."
+          ls -la
+          test -d dist
+          test -f dist/index.html
+          echo "Build output verified successfully."
+
+      # Step 6: Configure GitHub Pages
+      - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
 
+      # Step 7: Upload website artifact
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
+          name: github-pages
           path: dist
 
+      # Step 8: Deploy website
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages
