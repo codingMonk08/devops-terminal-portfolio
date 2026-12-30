@@ -1,0 +1,15 @@
+{
+  "name": "shankar-terminal-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Structured interactive terminal portfolio for Shankar Deshpande (DevOps & Cloud Engineer).",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.7"
+  }
+}

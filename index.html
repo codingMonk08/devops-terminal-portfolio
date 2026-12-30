@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dracula">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>shankar@devops:~ — Structured DevOps Terminal Portfolio</title>
+  <meta name="description" content="Structured interactive terminal portfolio of Shankar Deshpande, DevOps & Cloud Engineer specializing in AWS, Azure, Kubernetes, Terraform, CI/CD, and Observability." />
+  <meta name="theme-color" content="#1e1f29" />
+
+  <!-- Fonts: Space Grotesk (Display), JetBrains Mono & Fira Code (Terminal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="stage" class="stage">
+    <!-- MAIN STRUCTURED TERMINAL WINDOW -->
+    <div id="terminal-window" class="terminal-window" role="application" aria-label="Shankar Deshpande Structured DevOps Terminal Portfolio">
+
+      <!-- 1. Window Chrome / Header -->
+      <header class="titlebar">
+        <div class="win-left">
+          <div class="traffic-lights">
+            <button type="button" id="btn-close" class="dot-btn dot-close" title="Close session" aria-label="Close terminal"><span>×</span></button>
+            <button type="button" id="btn-min" class="dot-btn dot-min" title="Minimize window" aria-label="Minimize terminal"><span>–</span></button>
+            <button type="button" id="btn-max" class="dot-btn dot-max" title="Toggle fullscreen" aria-label="Maximize terminal"><span>+</span></button>
+          </div>
+          <div class="breadcrumb">
+            <strong>shankar<span class="hide-xs">@devops</span></strong>:~/portfolio/<span id="breadcrumb-file" class="active-path">about.md</span>
+          </div>
+        </div>
+
+        <div class="win-actions">
+          <div class="mode-switch" role="group" aria-label="Layout view mode">
+            <button type="button" class="mode-btn active" data-view-mode="structured">Workspace</button>
+            <button type="button" class="mode-btn" data-view-mode="stream">CLI Log</button>
+            <button type="button" class="mode-btn" data-view-mode="gui">Readable</button>
+          </div>
+          <select id="theme-select" class="ctrl-select" aria-label="Select color theme">
+            <option value="dracula">Dracula</option>
+            <option value="catppuccin">Catppuccin</option>
+            <option value="amber">Amber CRT</option>
+            <option value="matrix">Matrix</option>
+            <option value="light">Light</option>
+          </select>
+          <button type="button" id="btn-top-resume" class="ctrl-btn ctrl-btn-accent hide-xs">Resume .md</button>
+        </div>
+      </header>
+
+      <!-- Mobile Quick File Tabs -->
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Portfolio sections"></nav>
+
+      <!-- 2. Main Split Workspace -->
+      <div class="workspace-shell">
+        <!-- Left File Explorer Sidebar -->
+        <aside id="sidebar" class="sidebar" aria-label="Portfolio Explorer"></aside>
+
+        <!-- Right Structured Viewport + Interactive Command Dock -->
+        <div class="main-column">
+          <div id="pane-header" class="pane-header">
+            <div class="pane-cmd">
+              <span class="c-green fw-bold">$</span>
+              <span id="pane-active-cmd" class="c-text">about</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button type="button" class="pill-btn" data-run="help" style="padding:3px 8px; font-size:11px;">? help</button>
+              <button type="button" id="btn-clear-pane" class="pill-btn hidden" style="padding:3px 8px; font-size:11px;">clear</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Content Viewport -->
+          <main id="viewport" class="viewport" aria-live="polite"></main>
+
+          <!-- Interactive Shell Prompt Dock -->
+          <div id="command-dock" class="command-dock">
+            <form id="cli-form" class="prompt-row">
+              <label for="cli-input" class="prompt-prefix">
+                <span class="c-green fw-bold">shankar<span class="hide-xs">@devops</span></span><span class="c-muted">:</span><span class="c-cyan">~</span><span class="c-muted">$</span>
+              </label>
+              <div class="input-wrap">
+                <div class="ghost-layer" aria-hidden="true">
+                  <span id="ghost-typed" class="ghost-typed"></span><span id="ghost-hint" class="ghost-hint"></span>
+                </div>
+                <input
+                  id="cli-input"
+                  class="cli-input"
+                  type="text"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  autocorrect="off"
+                  spellcheck="false"
+                  placeholder="Run command: skills, projects --open k8s, cat projects.yaml, theme amber (Tab to complete)"
+                  autofocus
+                />
+              </div>
+              <button type="submit" class="pill-btn" style="padding:4px 10px;">Run ↵</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. tmux-Style Bottom Status Bar -->
+      <footer class="statusbar">
+        <div class="status-group">
+          <span class="status-pill-tag" id="status-mode-tag">WORKSPACE</span>
+          <span><span class="c-green">●</span> Pune, MH</span>
+          <span class="hide-xs">4+ yrs · TCS</span>
+        </div>
+        <div class="status-group">
+          <span class="hide-xs">Tab: Autocomplete · ↑/↓: History · Ctrl+L: Reset</span>
+          <span id="status-theme-label" class="c-cyan">dracula</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Halted / Closed Reboot Screen -->
+    <div id="halted-screen" class="halted-screen hidden" role="dialog" aria-label="Terminal session closed">
+      <div class="ansi-badge red">SESSION HALTED // EXIT 0</div>
+      <h2 class="display" style="font-size:22px; font-weight:700;">shankar@devops terminated</h2>
+      <p class="c-muted" style="font-size:12.5px;">The terminal workspace was cleanly closed. Reboot to launch a fresh session.</p>
+      <button type="button" id="btn-reboot" class="ctrl-btn ctrl-btn-accent" style="padding:9px 20px; font-size:12.5px;">
+        &#8635; Reboot Terminal
+      </button>
+    </div>
+  </div>
+
+  <!-- Minimized Dock Pill -->
+  <button type="button" id="minimized-dock" class="minimized-dock hidden">
+    <span class="status-dot"></span>
+    <span><strong>shankar@devops:~</strong> — minimized (click to restore)</span>
+  </button>
+
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

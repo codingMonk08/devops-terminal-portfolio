@@ -1,0 +1,71 @@
+apiVersion: devops.portfolio/v1
+kind: ProjectCatalog
+metadata:
+  name: shankar-devops-projects
+  owner: Shankar Deshpande
+  totalProjects: 4
+
+spec:
+  projects:
+    - id: cicd-pipeline-automation
+      number: "01"
+      eyebrow: "01 / Delivery automation"
+      category: delivery
+      name: CI/CD Pipeline Automation
+      flow: "SOURCE → BUILD & TEST → QUALITY GATE → DEPLOY"
+      description: >
+        A pipeline showcase covering source control, automated build and test
+        stages, quality checks, artifact handling and deployment workflows.
+      tags:
+        - Jenkins
+        - Git
+        - GitHub Actions
+        - SonarQube
+
+    - id: containerization-kubernetes
+      number: "02"
+      eyebrow: "02 / Container orchestration"
+      category: containers
+      name: Containerization & Kubernetes
+      flow: "◈ IMAGE → ⎈ CLUSTER → ▣ SERVICE"
+      description: >
+        A container delivery pattern using Docker images and Kubernetes
+        workloads, with deployment configuration, service discovery and release
+        management.
+      tags:
+        - Docker
+        - Kubernetes / EKS
+        - Helm
+        - Argo CD
+
+    - id: aws-azure-cloud-infra
+      number: "03"
+      eyebrow: "03 / Cloud engineering"
+      category: cloud
+      name: AWS & Azure Cloud Infrastructure
+      flow: "☁ COMPUTE · ◇ NETWORK · ▤ STORAGE"
+      description: >
+        A cloud infrastructure showcase covering compute, networking, access
+        management, storage, load balancing and managed services across cloud
+        platforms.
+      tags:
+        - AWS EC2 / EKS
+        - VPC / IAM
+        - S3 / RDS
+        - Azure
+
+    - id: monitoring-log-visibility
+      number: "04"
+      eyebrow: "04 / Observability"
+      category: observability
+      name: Monitoring & Log Visibility
+      flow: "● METRICS · LOGS · ALERTS — HEALTHY"
+      description: >
+        An observability pattern for collecting infrastructure metrics and
+        application logs, visualizing service health and helping teams
+        investigate operational issues.
+      tags:
+        - Prometheus
+        - Grafana
+        - ELK / OpenSearch
+        - CloudWatch
