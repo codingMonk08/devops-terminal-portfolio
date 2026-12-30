@@ -53,3 +53,4 @@ shankar-terminal-portfolio/
 - Update profile details, socials, skills, projects, or experience inside **`src/data/portfolioConfig.js`**.
 - Adjust color palettes in **`src/styles/themes.css`**.
 - Edit `public/projects.yaml` to keep the hosted `/projects.yaml` endpoint in sync.
+# devops-terminal-portfolio
